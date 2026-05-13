@@ -1,0 +1,594 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  color:#333;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+.navbar{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.95);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 7%;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand img{
+  width:52px;
+}
+
+.brand-text h2{
+  font-size:20px;
+}
+
+.brand-text span{
+  color:#666;
+  font-size:12px;
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+}
+
+.nav-links a{
+  color:#333;
+  text-decoration:none;
+}
+
+.hero{
+  min-height:100vh;
+  padding-top:100px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,0.80),
+      rgba(255,255,255,0.85)
+    ),
+    url("../assets/images/hero-bg.png");
+
+  background-size:cover;
+  background-position:center;
+}
+.topic-card img{
+    width:100%;
+    height:220px;
+
+    object-fit:cover;
+}
+.card-media{
+    position:relative;
+    width:100%;
+    height:220px;
+
+    overflow:hidden;
+}
+
+.card-media img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.35s;
+}
+
+.topic-card:hover .card-media img{
+    transform:scale(1.05);
+}
+
+.play-overlay{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.9);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:26px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+.hero-overlay{
+  min-height:100vh;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+
+  padding:0 8%;
+}
+
+.hero-label{
+  color:#2c5aa0;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:56px;
+  line-height:1.1;
+  margin-bottom:24px;
+  color:#333;
+}
+
+.hero-subtitle{
+  font-size:18px;
+  color:#666;
+  line-height:1.8;
+  max-width:600px;
+}
+
+.hero button{
+  margin-top:35px;
+  padding:14px 26px;
+  background:#2140ff;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.hero video{
+  width:100%;
+  border-radius:10px;
+}
+
+.section-title{
+  font-size:42px;
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.features-section,
+.explore-section,
+.about-section{
+  padding:120px 8%;
+  padding-bottom: 100px;
+}
+
+.feature-grid,
+.explore-grid{
+  display:grid;
+  gap:30px;
+  grid-template-columns:repeat(3, 1fr);
+}
+
+.feature-card,
+.topic-card{
+  background:#ffffff;
+  padding:35px;
+  cursor:pointer;
+  border:1px solid #e1e5e9;
+}
+.topic-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    display:flex;
+    flex-direction:column;
+
+    min-height:340px;
+}
+
+.topic-card:hover{
+    transform:translateY(-8px);
+}
+
+.topic-card video{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+.mini-card-content{
+    padding:22px;
+}
+
+.mini-card-content h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.mini-card-content p{
+    color:#777;
+    font-size:14px;
+}
+
+.card-icon{
+  font-size:48px;
+  margin-bottom:15px;
+}
+
+.card-title{
+  font-size:18px;
+  font-weight:bold;
+  color:#333;
+}
+.expanded-card{
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:85%;
+    max-width:1200px;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+
+    z-index:1000;
+}
+.modal-overlay{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(255,255,255,.35);
+
+    backdrop-filter:blur(8px);
+
+    z-index:999;
+}
+.hidden{
+  display:none;
+}
+
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:15px;
+
+  background:none;
+  color:#333;
+  border:none;
+  font-size:32px;
+  cursor:pointer;
+}
+
+.expanded-content{
+    display:grid;
+
+    grid-template-columns:1.2fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+}
+
+.expanded-video{
+    width:100%;
+}
+
+.expanded-video video{
+    width:100%;
+    border-radius:18px;
+
+    height:320px;
+
+    object-fit:contain;
+
+    border-radius:18px;
+
+    background:#000;
+}
+
+.expanded-label{
+  color:#8ea4ff;
+  margin-bottom:18px;
+}
+
+.expanded-text h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+#card-description{
+    position:relative;
+    padding-left:32px;
+    font-size:18px;
+    line-height:1.8;
+    color:#555;
+}
+
+#card-description::before{
+    content:'➜';
+    position:absolute;
+    left:0;
+    top:0;
+    color:#8ea4ff;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.about-content{
+    max-width:1100px;
+    margin:auto;
+
+    background:white;
+
+    padding:60px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+}
+
+.about-content p{
+  color:#666;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.team-section{
+  margin-top:40px;
+}
+
+.team-section h3{
+  color:#333;
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.team-members{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.team-member{
+  background:#ffffff;
+  padding:20px;
+  border:1px solid #e1e5e9;
+  border-radius:8px;
+  flex:1;
+  min-width:200px;
+  text-align:center;
+}
+
+@media(max-width:900px){
+
+  .hero-overlay,
+  .expanded-content{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .explore-grid{
+    grid-template-columns:1fr;
+  }
+
+  .team-members{
+    flex-direction:column;
+  }
+
+  .expanded-card{
+    width:90%;
+    padding:30px;
+    max-height:90vh;
+    overflow-y:auto;
+  }
+
+  .close-btn{
+    top:12px;
+    right:12px;
+    font-size:28px;
+    z-index:1001;
+  }
+
+}
+
+@media(max-width:600px){
+  .expanded-card{
+    width:95%;
+    padding:25px;
+    padding-top:45px;
+  }
+
+  .close-btn{
+    top:10px;
+    right:10px;
+    font-size:32px;
+  }
+
+  .expanded-content{
+    gap:20px;
+  }
+
+  .expanded-text h2{
+    font-size:28px;
+  }
+
+  .expanded-text p{
+    font-size:15px;
+  }
+
+}
+.team-member{
+    background:#f8fbff;
+
+    border:none;
+
+    border-radius:16px;
+
+    padding:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.gloss-track{
+    margin-top:30px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.gloss-word{
+    padding:6px 12px;
+
+    border-radius:8px;
+
+    background:#f4f4f4;
+
+    color:#777;
+
+    font-size:15px;
+
+    transition:.25s;
+    font-size: x-small;
+}
+
+.gloss-word.active{
+    background:#dbeafe;
+
+    color:#1e40af;
+
+    font-weight:600;
+}
+.gloss-word.missing{
+    background:#fff5f5;
+
+    color:#dc2626;
+
+    border:1px solid #fecaca;
+}
+
+.gloss-heading{
+    font-size:18px;
+    color:#333;
+    margin-top:20px;
+    margin-bottom:12px;
+    font-weight:600;
+}
+.gloss-word.blue{
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    border:1px solid #bfdbfe;
+}
+/* ===== ABOUT SECTION IMPROVEMENTS ===== */
+
+.about-section h3{
+  font-size: 26px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+/* Make the explanation list readable like a paper */
+.about-content ul{
+  margin-top: 15px;
+  padding-left: 22px;
+}
+
+.about-content ul li{
+  margin-bottom: 14px;
+  line-height: 1.7;
+  color: #444;
+  font-size: 15.5px;
+}
+
+/* Better spacing between pipeline steps */
+.about-content ul li b{
+  color: #111827;
+}
+
+/* Improve paragraph readability */
+.about-content p{
+  font-size: 16px;
+  line-height: 1.85;
+  color: #555;
+}
+
+/* Slight card refinement for "About box" */
+.about-content{
+  max-width: 1000px;
+  margin: auto;
+  background: white;
+  padding: 55px 60px;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.06);
+}
+
+/* Make section title more "research poster" style */
+.about-section .section-title{
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Optional: add subtle step styling */
+.about-content ul li{
+  position: relative;
+  padding-left: 8px;
+}
+
+.pipeline-step{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  padding:18px 20px;
+  border-radius:14px;
+  margin-bottom:14px;
+  transition:0.2s;
+}
+
+.pipeline-step:hover{
+  transform:translateX(5px);
+  border-color:#c7d2fe;
+}

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>IIT Ropar | ISL Bridge</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="brand">
+            <img src="assets/logo/iit_ropar_logo.png" alt="IIT Ropar">
+            <div class="brand-text">
+                <h2>ISL Bridge</h2>
+                <span>IIT Ropar Research Project</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+
+        <div class="hero-overlay">
+
+            <div class="hero-left">
+                <p class="hero-label">SIGN LANGUAGE RESEARCH</p>
+
+                <h1>
+                    Making Indian Sign Language Accessible Through AI
+                </h1>
+
+                <p class="hero-subtitle">
+                    A multimodal translation framework developed at IIT Ropar
+                    for converting natural language into meaningful Indian
+                    Sign Language video sequences.
+                </p>
+
+                <div class="hero-buttons">
+                    <button onclick="scrollToExplore()">Explore Research</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+
+                <video controls poster="assets/images/poster.jpg">
+                    <source src="videos/demo.mp4" type="video/mp4">
+                </video>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore" class="explore-section">
+
+        <h2 class="section-title">Interactive Demonstrations</h2>
+
+        <div class="explore-grid">
+
+            <div class="topic-card" onclick="openCard(
+          'Why Indian Sign Language Matters',
+          'Sign language is important for deaf people. It makes education more comfortable. People can learn English and Hindi online.',
+          'videos/why_isl.mp4'
+        )">
+
+                <div class="card-media">
+
+                    <video muted>
+                        <source src="videos/why_isl.mp4">
+                    </video>
+
+                    <div class="play-overlay">
+                        ▶
+                    </div>
+
+                </div>
+                <div class="mini-card-content">
+                    <h3>Why ISL Matters</h3>
+                    <p>Empowerment • Access </p>
+                </div>
+            </div>
+
+            <div class="topic-card" onclick="openCard(
+          'Education for Everyone',
+          'Sign language makes education available for deaf people in online and project environments. This shows that education is same for people everywhere.',
+          'videos/education_demo.mp4'
+        )">
+
+
+                <!-- <video muted>
+            <source src="videos/education.mp4">
+        </video> -->
+
+                <div class="card-media">
+
+                    <img src="assets/images/education.png" alt="Education">
+
+                    <div class="play-overlay">
+                        ▶
+                    </div>
+
+                </div>
+                <div class="mini-card-content">
+                    <h3>Education Access</h3>
+                    <p>Learning • Equity </p>
+                </div>
+            </div>
+
+            <div class="topic-card" onclick="openCard(
+          'Newton’s Laws of Motion',
+          'Objects move when force acts on them. Motion, mass, speed, and reaction explain this motion.',
+          'videos/laws_of_motion.mp4'
+        )">
+                <video muted>
+                    <source src="videos/laws_of_motion.mp4">
+                </video>
+                <div class="mini-card-content">
+                    <h3>Newton’s Laws</h3>
+                    <p>Science • Education</p>
+                </div>
+            </div>
+
+            <div class="topic-card" onclick="openCard(
+          'Action and Reaction',
+          'Every action has an equal and opposite reaction. When a person pushes water, the boat moves.',
+          'videos/newton_third_law.mp4'
+        )">
+
+                <video muted>
+                    <source src="videos/newton_third_law.mp4">
+                </video>
+                <div class="mini-card-content">
+                    <h3>Action and Reaction</h3>
+                    <p>Forces • Physics</p>
+                </div>
+            </div>
+
+
+
+            <div class="topic-card" onclick="openCard(
+          'Our Research Project',
+          'This project uses sign language and AI for deaf people. Online education and communication are more available.',
+          'videos/iit_ropar_project.mp4'
+        )">
+                <video muted>
+                    <source src="videos/iit_ropar_project.mp4">
+                </video>
+                <div class="mini-card-content">
+                    <h3>Our Research Project</h3>
+                    <p>AI • Innovation</p>
+                </div>
+            </div>
+
+
+            <div class="topic-card" onclick="openCard(
+          'Names and Unknown Words',
+          'When a word is not available, we use fingerspelling.Eg: Curie',
+          'videos/fingerspelling_example.mp4'
+        )">
+                <video muted>
+                    <source src="videos/fingerspelling_example.mp4">
+                </video>
+                <div class="mini-card-content">
+                    <h3>Fingerspelling</h3>
+                    <p>Alphabet • Names</p>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div id="modal-overlay" class="modal-overlay hidden" onclick="closeCard()">
+        </div>
+        <!-- OPEN CARD -->
+        <div id="expanded-card" class="expanded-card hidden">
+
+            <button class="close-btn" onclick="closeCard()">×</button>
+
+            <div class="expanded-content">
+
+                <div class="expanded-video">
+                    <video id="card-video" controls></video>
+                </div>
+
+                <div class="expanded-text">
+                    <p class="expanded-label">RESEARCH DEMO</p>
+                    <h2 id="card-title"></h2>
+                    <p id="card-description"></p>
+                    <h3 class="gloss-heading">Corresponding Gloss Words</h3>
+                    <div id="gloss-track" class="gloss-track"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features-section">
+
+        <h2 class="section-title">Core Research Contributions</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Word Sense Disambiguation</h3>
+                <p>
+                    Resolves ambiguous words such as bank, interest,
+                    and charge using contextual understanding.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Multilingual Input</h3>
+                <p>
+                    Accepts text in English, Hindi, and other languages
+                    through automatic translation.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Proper Noun Detection</h3>
+                <p>
+                    Detects names of people, places, and entities
+                    through contextual language analysis.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Fingerspelling Fallback</h3>
+                <p>
+                    Unknown words are represented through
+                    alphabet-level sign generation.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Dynamic Video Stitching</h3>
+                <p>
+                    Generates complete sign videos
+                    by intelligently merging gloss clips.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Dataset Logging</h3>
+                <p>
+                    Missing vocabulary and translations
+                    are automatically logged for expansion.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+
+        <h2 class="section-title">About The Project</h2>
+
+        <div class="about-content">
+
+            <p>
+                Indian Sign Language (ISL) remains underrepresented in digital accessibility systems,
+                especially for real-time educational and multilingual content conversion.
+                This project from IIT Ropar presents an AI-powered Text-to-ISL translation pipeline
+                that converts natural language sentences into structured sign language video sequences.
+            </p>
+
+            <h3>How the System Works</h3>
+
+            <p>
+                The pipeline is designed as a multi-stage intelligent translation system:
+            </p>
+
+            <div class="pipeline-step">
+                <b>1. Input Processing:</b> User text is received through a Flask-based API.
+                The system detects the input language and automatically translates it to English if required.
+            </div>
+
+            <div class="pipeline-step">
+                <b>2. Gloss Generation (Transformer Model):</b>
+                A trained Transformer-based sequence-to-sequence model converts the input sentence into ISL gloss
+                representation. This forms the structural backbone of the sign language output.
+            </div>
+
+            <div class="pipeline-step">
+                <b>3. Word Sense Disambiguation (WSD):</b>
+                Ambiguous words like “bank”, “interest”, or “charge” are resolved using a combination of a
+                T5-based WSD model, rule-based fallback logic, and contextual understanding. This ensures correct
+                meaning selection before sign mapping.
+            </div>
+
+            <div class="pipeline-step">
+                <b>4. Proper Noun & Fingerspelling Handling:</b>
+                Names of people, places, and unknown words are detected using an LLM-based classifier
+                (Ollama/Mistral). If no sign video exists, the system falls back to fingerspelling
+                (letter-by-letter sign generation).
+            </div>
+
+            <div class="pipeline-step">
+                <b>5. Sign Video Mapping:</b>
+                Each gloss is mapped to a corresponding sign video from a curated ISL dataset (CSV-based index).
+                If multiple variations exist, context-based category selection is used.
+            </div>
+
+            <div class="pipeline-step">
+                <b>6. Video Synthesis:</b>
+                Individual sign clips are concatenated using MoviePy to generate a continuous ISL output video,
+                synchronized with word-level alignment.
+            </div>
+
+            <div class="pipeline-step">
+                <b>7. Logging & Dataset Expansion:</b>
+                Missing glosses and untranslated words are logged automatically to improve future dataset coverage.
+            </div>
+
+            
+
+            <h3>System Goal</h3>
+
+            <p>
+                The goal of this system is to bridge the communication gap between spoken/written language
+                and Indian Sign Language by combining NLP, deep learning, and video synthesis into a unified pipeline.
+                It enables educational content, scientific explanations, and general communication
+                to become accessible to the deaf and hard-of-hearing community.
+            </p>
+
+            <div class="team-section">
+                <h3>Research Team</h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <strong>Jyoti</strong> - Student
+                    </div>
+                    <div class="team-member">
+                        <strong>Neha Dahire</strong> - Student
+                    </div>
+                    <div class="team-member">
+                        <strong>Dr. Puneet Goyal</strong> - Guide
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <audio id="flipSound" src="assets/audio/card-flip.mp3"></audio>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
